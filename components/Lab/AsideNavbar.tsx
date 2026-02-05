@@ -17,6 +17,9 @@ import {
   ChevronRight,
   ClipboardPlus,
   FileText,
+  Cpu,
+  ScrollText,
+  Wrench,
 } from 'lucide-react';
 import { supabase } from '@/utils/supabase/client';
 import type { User } from '@supabase/supabase-js';
@@ -70,7 +73,7 @@ const AsideNavbar = ({ isOpen, onToggle }: AsideNavbarProps) => {
 
   return (
     <>
-      {/* Mobile Header with Logo and Toggle Button on Right - Only for mobile */}
+      {/* Mobile Header */}
       <div className="md:hidden bg-gray-50 p-4 flex justify-between items-center shadow-sm sticky top-0 z-40">
         <div className="flex items-center gap-3">
           <Link href="/" className="block">
@@ -99,11 +102,12 @@ const AsideNavbar = ({ isOpen, onToggle }: AsideNavbarProps) => {
         className={`
           bg-white text-black w-64 p-4 fixed h-full
           transition-transform duration-300 ease-in-out z-40
+          overflow-y-auto
           md:translate-x-0 ${isOpen ? 'translate-x-0' : '-translate-x-full'}
         `}
       >
-        <div className="flex flex-col h-full">
-          {/* Logo for desktop - No close button since we don't have toggle on desktop */}
+        <div className="flex flex-col min-h-full">
+          {/* Logo Section */}
           <div className="flex items-center justify-between mb-8">
             <div className="flex items-center gap-3 px-2">
               <Link href="/" className="block">
@@ -115,7 +119,6 @@ const AsideNavbar = ({ isOpen, onToggle }: AsideNavbarProps) => {
                 />
               </Link>
             </div>
-            {/* Close button only for mobile inside sidebar */}
             <button
               onClick={onToggle}
               className="md:hidden p-2 rounded-md hover:bg-gray-100"
@@ -125,6 +128,7 @@ const AsideNavbar = ({ isOpen, onToggle }: AsideNavbarProps) => {
             </button>
           </div>
 
+          {/* Main Navigation */}
           <nav className="flex-1">
             <ul className="space-y-1">
               <li>
@@ -134,11 +138,10 @@ const AsideNavbar = ({ isOpen, onToggle }: AsideNavbarProps) => {
                     e.preventDefault();
                     handleNavigation('/dashboard');
                   }}
-                  className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-colors duration-200 ${
-                    pathname === '/dashboard'
-                      ? 'bg-[#e0f5f5] text-[#006A6A]'
-                      : 'text-black hover:bg-gray-100'
-                  }`}
+                  className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-colors duration-200 ${pathname === '/dashboard'
+                    ? 'bg-[#e0f5f5] text-[#006A6A]'
+                    : 'text-black hover:bg-gray-100'
+                    }`}
                 >
                   <div className="flex items-center gap-3">
                     <LayoutGrid className="h-5 w-5" />
@@ -154,11 +157,10 @@ const AsideNavbar = ({ isOpen, onToggle }: AsideNavbarProps) => {
                     e.preventDefault();
                     handleNavigation('/dashboard/lab/patient_list');
                   }}
-                  className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-colors duration-200 ${
-                    pathname === '/dashboard/lab/patient_list'
-                      ? 'bg-[#e0f5f5] text-[#006A6A]'
-                      : 'text-black hover:bg-gray-100'
-                  }`}
+                  className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-colors duration-200 ${pathname === '/dashboard/lab/patient_list'
+                    ? 'bg-[#e0f5f5] text-[#006A6A]'
+                    : 'text-black hover:bg-gray-100'
+                    }`}
                 >
                   <div className="flex items-center gap-3">
                     <Users className="h-5 w-5" />
@@ -167,26 +169,6 @@ const AsideNavbar = ({ isOpen, onToggle }: AsideNavbarProps) => {
                 </Link>
               </li>
 
-              {/* <li>
-                <Link
-                  href="/dashboard/lab/calendar"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavigation('/dashboard/lab/calendar');
-                  }}
-                  className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-colors duration-200 ${
-                    pathname === '/dashboard/lab/calendar'
-                      ? 'bg-[#e0f5f5] text-[#006A6A]'
-                      : 'text-black hover:bg-gray-100'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <Calendar className="h-5 w-5" />
-                    <span>Calendar</span>
-                  </div>
-                </Link>
-              </li> */}
-
               <li>
                 <Link
                   href="/dashboard/lab/employee"
@@ -194,17 +176,15 @@ const AsideNavbar = ({ isOpen, onToggle }: AsideNavbarProps) => {
                     e.preventDefault();
                     handleNavigation('/dashboard/lab/employee');
                   }}
-                  className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-colors duration-200 ${
-                    pathname === '/dashboard/lab/employee'
-                      ? 'bg-[#e0f5f5] text-[#006A6A]'
-                      : 'text-black hover:bg-gray-100'
-                  }`}
+                  className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-colors duration-200 ${pathname === '/dashboard/lab/employee'
+                    ? 'bg-[#e0f5f5] text-[#006A6A]'
+                    : 'text-black hover:bg-gray-100'
+                    }`}
                 >
                   <div className="flex items-center gap-3">
                     <UserCog className="h-5 w-5" />
                     <span>Employee</span>
                   </div>
-                  {/* <ChevronDown className="h-4 w-4 text-gray-400" /> */}
                 </Link>
               </li>
 
@@ -215,11 +195,10 @@ const AsideNavbar = ({ isOpen, onToggle }: AsideNavbarProps) => {
                     e.preventDefault();
                     handleNavigation('/dashboard/lab/inventory');
                   }}
-                  className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-colors duration-200 ${
-                    pathname === '/dashboard/lab/inventory'
-                      ? 'bg-[#e0f5f5] text-[#006A6A]'
-                      : 'text-black hover:bg-gray-100'
-                  }`}
+                  className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-colors duration-200 ${pathname === '/dashboard/lab/inventory'
+                    ? 'bg-[#e0f5f5] text-[#006A6A]'
+                    : 'text-black hover:bg-gray-100'
+                    }`}
                 >
                   <div className="flex items-center gap-3">
                     <Warehouse className="h-5 w-5" />
@@ -235,11 +214,10 @@ const AsideNavbar = ({ isOpen, onToggle }: AsideNavbarProps) => {
                     e.preventDefault();
                     handleNavigation('/dashboard/lab/ai_advisor');
                   }}
-                  className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-colors duration-200 ${
-                    pathname === '/dashboard/lab/ai_advisor'
-                      ? 'bg-[#e0f5f5] text-[#006A6A]'
-                      : 'text-black hover:bg-gray-100'
-                  }`}
+                  className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-colors duration-200 ${pathname === '/dashboard/lab/ai_advisor'
+                    ? 'bg-[#e0f5f5] text-[#006A6A]'
+                    : 'text-black hover:bg-gray-100'
+                    }`}
                 >
                   <div className="flex items-center gap-3">
                     <BarChart3 className="h-5 w-5" />
@@ -259,17 +237,15 @@ const AsideNavbar = ({ isOpen, onToggle }: AsideNavbarProps) => {
                     e.preventDefault();
                     handleNavigation('/dashboard/lab/sales');
                   }}
-                  className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-colors duration-200 ${
-                    pathname === '/dashboard/lab/sales'
-                      ? 'bg-[#e0f5f5] text-[#006A6A]'
-                      : 'text-black hover:bg-gray-100'
-                  }`}
+                  className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-colors duration-200 ${pathname === '/dashboard/lab/sales'
+                    ? 'bg-[#e0f5f5] text-[#006A6A]'
+                    : 'text-black hover:bg-gray-100'
+                    }`}
                 >
                   <div className="flex items-center gap-3">
                     <CreditCard className="h-5 w-5" />
                     <span>Revenue</span>
                   </div>
-                  {/* <ChevronDown className="h-4 w-4 text-gray-400" /> */}
                 </Link>
               </li>
 
@@ -280,17 +256,15 @@ const AsideNavbar = ({ isOpen, onToggle }: AsideNavbarProps) => {
                     e.preventDefault();
                     handleNavigation('/dashboard/lab/lab_report');
                   }}
-                  className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-colors duration-200 ${
-                    pathname === '/dashboard/lab/lab_report'
-                      ? 'bg-[#e0f5f5] text-[#006A6A]'
-                      : 'text-black hover:bg-gray-100'
-                  }`}
+                  className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-colors duration-200 ${pathname === '/dashboard/lab/lab_report'
+                    ? 'bg-[#e0f5f5] text-[#006A6A]'
+                    : 'text-black hover:bg-gray-100'
+                    }`}
                 >
                   <div className="flex items-center gap-3">
                     <FileText className="h-5 w-5" />
                     <span>Lab Report</span>
                   </div>
-                  {/* <ChevronDown className="h-4 w-4 text-gray-400" /> */}
                 </Link>
               </li>
               <li>
@@ -300,49 +274,99 @@ const AsideNavbar = ({ isOpen, onToggle }: AsideNavbarProps) => {
                     e.preventDefault();
                     handleNavigation('/dashboard/lab/customization');
                   }}
-                  className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-colors duration-200 ${
-                    pathname === '/dashboard/lab/customization'
-                      ? 'bg-[#e0f5f5] text-[#006A6A]'
-                      : 'text-black hover:bg-gray-100'
-                  }`}
+                  className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-colors duration-200 ${pathname === '/dashboard/lab/customization'
+                    ? 'bg-[#e0f5f5] text-[#006A6A]'
+                    : 'text-black hover:bg-gray-100'
+                    }`}
                 >
                   <div className="flex items-center gap-3">
                     <ClipboardPlus className="h-5 w-5" />
                     <span>Report Customization</span>
                   </div>
-                  {/* <ChevronDown className="h-4 w-4 text-gray-400" /> */}
                 </Link>
               </li>
 
-              {/* <li>
+              <li>
                 <Link
-                  href="/dashboard/lab/equipment"
+                  href="/dashboard/lab/simulator-hub"
                   onClick={(e) => {
                     e.preventDefault();
-                    handleNavigation('/dashboard/lab/equipment');
+                    handleNavigation('/dashboard/lab/simulator-hub');
                   }}
-                  className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-colors duration-200 ${
-                    pathname === '/dashboard/lab/equipment'
-                      ? 'bg-[#e0f5f5] text-[#006A6A]'
-                      : 'text-black hover:bg-gray-100'
-                  }`}
+                  className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-colors duration-200 ${pathname === '/dashboard/lab/simulator-hub'
+                    ? 'bg-[#e0f5f5] text-[#006A6A]'
+                    : 'text-black hover:bg-gray-100'
+                    }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <Cpu className="h-5 w-5" />
+                    <span>Simulator Hub</span>
+                  </div>
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  href="/dashboard/lab/pipeline-logs"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavigation('/dashboard/lab/pipeline-logs');
+                  }}
+                  className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-colors duration-200 ${pathname === '/dashboard/lab/pipeline-logs'
+                    ? 'bg-[#e0f5f5] text-[#006A6A]'
+                    : 'text-black hover:bg-gray-100'
+                    }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <ScrollText className="h-5 w-5" />
+                    <span>Pipeline Logs</span>
+                  </div>
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  href="/dashboard/lab/config"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavigation('/dashboard/lab/config');
+                  }}
+                  className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-colors duration-200 ${pathname === '/dashboard/lab/config'
+                    ? 'bg-[#e0f5f5] text-[#006A6A]'
+                    : 'text-black hover:bg-gray-100'
+                    }`}
                 >
                   <div className="flex items-center gap-3">
                     <Wrench className="h-5 w-5" />
-                    <span>Equipment</span>
+                    <span>Configuration</span>
                   </div>
                 </Link>
-              </li> */}
+              </li>
             </ul>
           </nav>
 
-          <div className="mt-auto">
-            <nav className="border-t border-gray-200 pt-4">
+          {/* Footer Section - Reorganized for Professional Look */}
+          <div className="mt-auto pt-6">
+
+            {/* Help Center Card - Moved UP (Before settings) */}
+            <div className="bg-gray-100 p-4 rounded-lg text-center mb-4">
+              <HelpCircle className="h-8 w-8 mx-auto text-[#006A6A] mb-2" />
+              <h4 className="font-semibold text-black mb-1">Help center</h4>
+              <p className="text-xs text-gray-600 mb-3">
+                Need help with the dashboard?
+              </p>
+              <button className="w-full bg-[#006A6A] text-white text-sm font-semibold py-2 rounded-lg hover:bg-teal-700 transition-colors">
+                Go to help center
+              </button>
+            </div>
+
+            {/* User Actions - Moved DOWN (Bottom anchor) */}
+            <nav className="border-t border-gray-200 pt-4 pb-2">
               <ul className="space-y-1">
                 <li>
                   <Link
                     href="/dashboard/lab/profile"
-                    className="flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm font-medium text-black hover:bg-gray-100"
+                    className="flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm font-medium text-black hover:bg-gray-100 transition-colors"
                   >
                     <Settings className="h-5 w-5" />
                     <span>Settings</span>
@@ -351,7 +375,7 @@ const AsideNavbar = ({ isOpen, onToggle }: AsideNavbarProps) => {
                 <li>
                   <button
                     onClick={handleLogout}
-                    className="w-full flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm font-medium text-black hover:bg-gray-100 cursor-pointer"
+                    className="w-full flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
                   >
                     <LogOut className="h-5 w-5" />
                     <span>Log Out</span>
@@ -359,21 +383,12 @@ const AsideNavbar = ({ isOpen, onToggle }: AsideNavbarProps) => {
                 </li>
               </ul>
             </nav>
-            <div className="bg-gray-100 p-4 rounded-lg text-center mt-6">
-              <HelpCircle className="h-8 w-8 mx-auto text-[#006A6A] mb-2" />
-              <h4 className="font-semibold text-black mb-1">Help center</h4>
-              <p className="text-xs text-gray-600 mb-3">
-                Etiam porta sem malesuada magna mollis euismod.
-              </p>
-              <button className="w-full bg-[#006A6A] text-white text-sm font-semibold py-2 rounded-lg hover:bg-teal-700 transition-colors">
-                Go to help center
-              </button>
-            </div>
+
           </div>
         </div>
       </aside>
 
-      {/* Overlay only for mobile */}
+      {/* Overlay */}
       {isOpen && (
         <div
           className="fixed inset-0 bg-opacity-50 z-30 md:hidden"
